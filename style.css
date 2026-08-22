@@ -1,1015 +1,1217 @@
+/* =========================================================
+   UPLIFT — BLACK / PINK THEME
+   Matches UpFuel
+========================================================= */
+
+
 /* =====================
    FONTS
 ===================== */
 
-
 @import url('https://fonts.googleapis.com/css2?family=Averia+Libre:wght@400;700&family=Winky+Rough:wght@400;500;600;700&display=swap');
 
 
+/* =====================
+   GLOBAL
+===================== */
 
-*{
+* {
+    box-sizing: border-box;
+}
 
-    box-sizing:border-box;
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    margin: 0;
+
+    padding: 0 0 95px 0;
+
+    min-height: 100vh;
+
+    font-family: 'Averia Libre', cursive;
+
+    background: #000000;
+
+    color: #ffffff;
 
 }
 
 
-
-
-
-body{
-
-    margin:0;
-
-    padding:0;
-
-    font-family:'Averia Libre', cursive;
-
-    background:#ffe6f2;
-
-    color:#333;
-
-    min-height:100vh;
-
-}
-
-
-
-
+/* =====================
+   HEADINGS
+===================== */
 
 h1,
 h2,
-h3{
+h3,
+h4,
+h5,
+h6 {
 
-    font-family:'Winky Rough', cursive;
+    font-family: 'Winky Rough', cursive;
 
-    letter-spacing:1px;
+    letter-spacing: 1px;
 
-}
-
-
-
-
-
-button{
-
-    font-family:'Winky Rough', cursive;
-
-    font-weight:600;
-
-    font-size:16px;
-
-    padding:12px 18px;
-
-    border-radius:15px;
-
-    border:none;
-
-    cursor:pointer;
-
-    margin:5px;
-
-    transition:.2s;
+    color: #ffffff;
 
 }
 
 
+p,
+span,
+label {
 
-
-
-button:hover{
-
-    transform:scale(1.05);
+    font-family: 'Averia Libre', cursive;
 
 }
 
 
+/* =====================
+   BUTTONS
+===================== */
+
+button {
+
+    font-family: 'Winky Rough', cursive;
+
+    font-weight: 600;
+
+    font-size: 16px;
+
+    padding: 12px 18px;
+
+    border-radius: 15px;
+
+    border: 1px solid #292929;
+
+    cursor: pointer;
+
+    margin: 5px;
+
+    background: #151515;
+
+    color: #ffffff;
+
+    transition:
+        transform .2s,
+        background .2s,
+        box-shadow .2s,
+        border-color .2s;
+
+}
 
 
+button:hover {
+
+    transform: translateY(-2px);
+
+    border-color: #ff2d8d;
+
+    box-shadow: 0 0 15px rgba(255, 45, 141, .25);
+
+}
+
+
+/* =====================
+   INPUTS
+===================== */
 
 input,
 select,
-textarea{
+textarea {
 
-    width:90%;
+    width: 90%;
 
-    padding:12px;
+    padding: 13px;
 
-    margin:8px;
+    margin: 8px;
 
-    border-radius:12px;
+    border-radius: 12px;
 
-    border:none;
+    border: 1px solid #292929;
 
-    font-family:'Averia Libre', cursive;
+    background: #151515;
 
-    font-size:16px;
+    color: #ffffff;
 
-}
+    font-family: 'Averia Libre', cursive;
 
+    font-size: 16px;
 
-
-
-
-textarea{
-
-    min-height:80px;
+    outline: none;
 
 }
 
 
+input:focus,
+select:focus,
+textarea:focus {
 
+    border-color: #ff2d8d;
 
-
-#app{
-
-    width:100%;
-
-    max-width:500px;
-
-    margin:auto;
-
-    padding:20px;
+    box-shadow: 0 0 12px rgba(255, 45, 141, .2);
 
 }
 
 
+textarea {
+
+    min-height: 80px;
+
+    resize: vertical;
+
+}
 
 
+::placeholder {
+
+    color: #777777;
+
+}
 
 
+/* =====================
+   MAIN APP
+===================== */
+
+#app {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    margin: auto;
+
+    padding: 25px 20px;
+
+}
 
 
 /* =====================
    CARDS
 ===================== */
 
+.card {
 
-.card{
+    background: #111111;
 
-    background:white;
+    border: 1px solid #292929;
 
-    border-radius:25px;
+    border-radius: 22px;
 
-    padding:20px;
+    padding: 20px;
 
-    margin:18px 0;
+    margin: 18px 0;
 
-    box-shadow:0 8px 20px rgba(0,0,0,.12);
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, .45);
 
 }
 
 
+.card:hover {
 
+    border-color: #3a3a3a;
 
-
-
+}
 
 
 /* =====================
    WORKOUT ITEMS
 ===================== */
 
+.workout-item {
 
-.workout-item{
+    display: flex;
 
-    display:flex;
+    align-items: center;
 
-    align-items:center;
+    gap: 12px;
 
-    gap:12px;
+    padding: 14px;
 
-    padding:12px;
+    margin: 10px 0;
 
-    margin:10px 0;
+    border-radius: 15px;
 
-    border-radius:15px;
+    background: #181818;
 
-    background:#fff0f7;
-
-}
-
-
-
-
-
-.workout-item input{
-
-    width:auto;
+    border: 1px solid #292929;
 
 }
 
 
+.workout-item input {
 
-
-
-
-
-
-/* =====================
-   BOTTOM NAVIGATION
-===================== */
-
-
-.bottom-nav{
-
-    position:fixed;
-
-    bottom:0;
-
-    left:0;
-
-    width:100%;
-
-    display:flex;
-
-    justify-content:flex-start;
-
-    gap:5px;
-
-    padding:10px;
-
-    background:white;
-
-    box-shadow:0 -5px 15px rgba(0,0,0,.15);
-
-    overflow-x:auto;
-
-    white-space:nowrap;
-
-    scrollbar-width:none;
+    width: auto;
 
 }
 
 
-.bottom-nav::-webkit-scrollbar{
+.workout-item strong {
 
-    display:none;
-
-}
-
-
-
-
-.bottom-nav button{
-
-    font-size:22px;
-
-    padding:10px;
-
-    border-radius:50%;
-
-}
-/* =====================
-   REGULAR MODE
-===================== */
-
-
-body.regular-theme{
-
-    background:#ffe6f2;
-
-    color:#333;
+    color: #ffffff;
 
 }
 
 
+.workout-item span {
 
-
-
-body.regular-theme .card{
-
-    background:#ffffff;
+    color: #aaaaaa;
 
 }
-
-
-
-
-
-body.regular-theme button{
-
-    background:#ff8fcf;
-
-    color:white;
-
-}
-
-
-
-
-
-body.regular-theme .bottom-nav{
-
-    background:#ffffff;
-
-}
-
-
-
-
-
-
-
-
-
-/* =====================
-   VACATION MODE
-===================== */
-
-
-body.vacation-theme{
-
-    background:#ffffff;
-
-    color:#333;
-
-}
-
-
-
-
-
-body.vacation-theme .card{
-
-    background:#faf8f2;
-
-    color:#333;
-
-    box-shadow:0 8px 20px rgba(0,0,0,.08);
-
-}
-
-
-
-
-
-body.vacation-theme button{
-
-    background:#eee8dc;
-
-    color:#5b5145;
-
-    border:1px solid #ddd1bc;
-
-}
-
-
-
-
-
-body.vacation-theme input,
-body.vacation-theme select,
-body.vacation-theme textarea{
-
-    background:#fffdf8;
-
-    color:#333;
-
-    border:1px solid #ddd1bc;
-
-}
-
-
-
-
-
-body.vacation-theme .workout-item{
-
-    background:#f8f3e8;
-
-}
-
-
-
-
-
-body.vacation-theme .diary-entry{
-
-    background:#fffaf0;
-
-}
-
-
-
-
-
-body.vacation-theme .bottom-nav{
-
-    background:#faf8f2;
-
-}
-
-
-
-
-
-
-
-
-
-/* =====================
-   PERIOD MODE
-===================== */
-
-
-body.period-theme{
-
-    background:#8b0000;
-
-    color:white;
-
-}
-
-
-
-
-
-body.period-theme .card{
-
-    background:#a00000;
-
-    color:white;
-
-}
-
-
-
-
-
-body.period-theme button{
-
-    background:#5a0010;
-
-    color:white;
-
-    border:1px solid #3a0008;
-
-}
-
-
-
-
-
-body.period-theme input,
-body.period-theme select,
-body.period-theme textarea{
-
-    background:#fff5f5;
-
-    color:#550000;
-
-}
-
-
-
-
-
-body.period-theme .workout-item{
-
-    background:#b30000;
-
-    color:white;
-
-}
-
-
-
-
-
-body.period-theme .diary-entry{
-
-    background:#920000;
-
-    color:white;
-
-}
-
-
-
-
-
-body.period-theme .badge-card{
-
-    background:#a00000;
-
-    color:white;
-
-}
-
-
-
-
-
-body.period-theme .bottom-nav{
-
-    background:#5a0010;
-
-}
-
-
-
-
-
-body.period-theme .bottom-nav button{
-
-    background:#800014;
-
-    color:white;
-
-}
-/* =====================
-   BADGES
-===================== */
-
-
-.badge-tabs{
-
-display:flex;
-
-gap:10px;
-
-overflow-x:auto;
-
-margin:20px 0;
-
-padding-bottom:8px;
-
-}
-
-.badge-tabs button{
-
-background:#ffe3ef;
-
-border:none;
-
-border-radius:999px;
-
-padding:10px 18px;
-
-font-weight:bold;
-
-cursor:pointer;
-
-white-space:nowrap;
-
-transition:.2s;
-
-}
-
-.badge-tabs button:hover{
-
-transform:scale(1.05);
-
-}
-
-.badge-tabs button.active-tab{
-
-background:#ff5ca8;
-
-color:white;
-
-box-shadow:0 0 18px rgba(255,92,168,.6);
-
-}
-
-.badge-gallery{
-
-    display:grid;
-
-    grid-template-columns:repeat(2,1fr);
-
-    gap:15px;
-
-}
-
-
-
-
-
-.badge-card{
-
-    text-align:center;
-
-    padding:20px;
-
-    border-radius:25px;
-
-    background:white;
-
-    box-shadow:0 8px 20px rgba(0,0,0,.12);
-
-    transition:.25s;
-
-}
-
-
-
-
-
-.badge-card:hover{
-
-    transform:translateY(-5px) scale(1.03);
-
-}
-
-
-
-
-
-.badge-card.unlocked{
-
-    border:3px solid #ffd700;
-
-    box-shadow:0 0 20px rgba(255,215,0,.4);
-
-}
-
-
-
-
-
-.badge-card.locked{
-
-    opacity:.45;
-
-    filter:grayscale(1);
-
-}
-
-
-
-
-
-
-
-
-/* =====================
-   PROGRESS BARS
-===================== */
-
-
-.progress-bar{
-
-    width:100%;
-
-    height:18px;
-
-    background:#ddd;
-
-    border-radius:20px;
-
-    overflow:hidden;
-
-    margin:10px 0;
-
-}
-
-
-
-
-
-.progress-fill{
-
-    height:100%;
-
-    border-radius:20px;
-
-    background:#ff8fcf;
-
-}
-
-
-
-
-
-
-
-
-/* =====================
-   DIARY
-===================== */
-
-
-.diary-entry{
-
-    background:#fff4fa;
-
-    padding:15px;
-
-    border-radius:20px;
-
-    margin:12px 0;
-
-    border-left:6px solid #ff8fcf;
-
-}
-
-
-
-
-
-.diary-entry h3{
-
-    margin-top:0;
-
-}
-
-
-
-
-
-.diary-entry p{
-
-    margin:8px 0;
-
-}
-
-
-
-
-
-
-
-
-/* =====================
-   NUTRITION
-===================== */
-
-
-.water-display{
-
-    text-align:center;
-
-    font-size:30px;
-
-    letter-spacing:5px;
-
-    padding:10px;
-
-}
-
-
-
-
-
-#foodName,
-#foodCalories,
-#foodMeal,
-#foodNote{
-
-    border:2px solid #ffd1e8;
-
-}
-
-
-
-
-
-.nutrition-entry{
-
-    background:#fff7fb;
-
-    padding:15px;
-
-    border-radius:18px;
-
-    margin:10px 0;
-
-}
-
-
-
-
-
-
 
 
 /* =====================
    CHECKBOXES
 ===================== */
 
+input[type="checkbox"] {
 
-input[type="checkbox"]{
+    width: 22px;
 
-    width:22px;
+    height: 22px;
 
-    height:22px;
-
-    accent-color:#ff69b4;
+    accent-color: #ff2d8d;
 
 }
 
 
-
-
-
-
-
-
 /* =====================
-   BUTTON GROUPS
+   BOTTOM NAVIGATION
 ===================== */
 
+.bottom-nav {
 
-.card button{
+    position: fixed;
 
-    min-width:110px;
+    bottom: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: flex-start;
+
+    gap: 6px;
+
+    padding: 10px;
+
+    background: #0b0b0b;
+
+    border-top: 1px solid #292929;
+
+    box-shadow:
+        0 -8px 25px rgba(0, 0, 0, .65);
+
+    overflow-x: auto;
+
+    white-space: nowrap;
+
+    scrollbar-width: none;
+
+    z-index: 999;
 
 }
 
 
+.bottom-nav::-webkit-scrollbar {
+
+    display: none;
+
+}
 
 
+.bottom-nav button {
+
+    flex-shrink: 0;
+
+    font-size: 22px;
+
+    padding: 10px 13px;
+
+    border-radius: 14px;
+
+    background: #151515;
+
+    border: 1px solid #292929;
+
+    color: #ffffff;
+
+}
 
 
+.bottom-nav button:hover {
+
+    background: #ff2d8d;
+
+    color: #ffffff;
+
+}
 
 
 /* =====================
-   MOBILE
+   ACTIVE NAV BUTTON
 ===================== */
 
+.bottom-nav button.active,
+.bottom-nav button.selected {
 
-body{
+    background: #ff2d8d;
 
-    padding-bottom:90px;
+    color: #ffffff;
 
-}
+    border-color: #ff2d8d;
 
-
-
-
-
-@media(max-width:500px){
-
-
-
-    #app{
-
-        padding:15px;
-
-    }
-
-
-
-
-
-    h1{
-
-        font-size:30px;
-
-    }
-
-
-
-
-
-    .badge-gallery{
-
-        grid-template-columns:1fr;
-
-    }
-
-
-
-
-
-    .bottom-nav button{
-
-        font-size:18px;
-
-    }
-
-
+    box-shadow:
+        0 0 18px rgba(255, 45, 141, .35);
 
 }
 
 
+/* =========================================================
+   REGULAR MODE
+========================================================= */
+
+body.regular-theme {
+
+    background: #000000;
+
+    color: #ffffff;
+
+}
 
 
+body.regular-theme .card {
+
+    background: #111111;
+
+    color: #ffffff;
+
+    border-color: #292929;
+
+}
 
 
+body.regular-theme button {
+
+    background: #151515;
+
+    color: #ffffff;
+
+    border-color: #292929;
+
+}
+
+
+body.regular-theme button:hover {
+
+    background: #ff2d8d;
+
+    border-color: #ff2d8d;
+
+}
+
+
+body.regular-theme .bottom-nav {
+
+    background: #0b0b0b;
+
+}
+
+
+/* =========================================================
+   PRIMARY PINK ELEMENTS
+========================================================= */
+
+.primary,
+.primary-button,
+.btn-primary {
+
+    background: #ff2d8d !important;
+
+    color: #ffffff !important;
+
+    border-color: #ff2d8d !important;
+
+    box-shadow:
+        0 0 18px rgba(255, 45, 141, .2);
+
+}
+
+
+.primary:hover,
+.primary-button:hover,
+.btn-primary:hover {
+
+    background: #ff4d9f !important;
+
+    box-shadow:
+        0 0 25px rgba(255, 45, 141, .35);
+
+}
 
 
 /* =====================
-   PERIOD FINAL TOUCHES
+   PINK TEXT
 ===================== */
 
+.pink,
+.accent,
+.highlight {
 
-body.period-theme .progress-fill{
-
-    background:#ffcccc;
-
-}
-
-
-
-
-
-body.period-theme .diary-entry{
-
-    border-left:6px solid #ffcccc;
+    color: #ff2d8d;
 
 }
-
-
-
-
-
-body.period-theme input[type="checkbox"]{
-
-    accent-color:#ffcccc;
-
-}
-
-
-
-
-
-
 
 
 /* =====================
-   VACATION FINAL TOUCHES
+   PROGRESS BARS
 ===================== */
 
+.progress-bar {
 
-body.vacation-theme .progress-fill{
+    width: 100%;
 
-    background:#d8c7a5;
+    height: 18px;
+
+    background: #292929;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin: 10px 0;
+
+}
+
+
+.progress-fill {
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    background: #ff2d8d;
+
+    box-shadow:
+        0 0 12px rgba(255, 45, 141, .35);
 
 }
 
 
-
-
-
-body.vacation-theme .diary-entry{
-
-    border-left:6px solid #d8c7a5;
-
-}
-
-
-
-
-
-body.vacation-theme input[type="checkbox"]{
-
-    accent-color:#d8c7a5;
-
-}
 /* =====================
+   DIARY
+===================== */
+
+.diary-entry {
+
+    background: #111111;
+
+    padding: 16px;
+
+    border-radius: 18px;
+
+    margin: 12px 0;
+
+    border-left: 5px solid #ff2d8d;
+
+    border-top: 1px solid #292929;
+
+    border-right: 1px solid #292929;
+
+    border-bottom: 1px solid #292929;
+
+}
+
+
+.diary-entry h3 {
+
+    margin-top: 0;
+
+}
+
+
+.diary-entry p {
+
+    margin: 8px 0;
+
+    color: #bbbbbb;
+
+}
+
+
+/* =========================================================
+   NUTRITION
+========================================================= */
+
+.water-display {
+
+    text-align: center;
+
+    font-size: 30px;
+
+    letter-spacing: 5px;
+
+    padding: 10px;
+
+    color: #ff2d8d;
+
+}
+
+
+#foodName,
+#foodCalories,
+#foodMeal,
+#foodNote {
+
+    border: 1px solid #292929;
+
+    background: #151515;
+
+    color: #ffffff;
+
+}
+
+
+.nutrition-entry {
+
+    background: #111111;
+
+    padding: 15px;
+
+    border-radius: 18px;
+
+    margin: 10px 0;
+
+    border: 1px solid #292929;
+
+}
+
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+.badge-tabs {
+
+    display: flex;
+
+    gap: 10px;
+
+    overflow-x: auto;
+
+    margin: 20px 0;
+
+    padding-bottom: 8px;
+
+    scrollbar-width: none;
+
+}
+
+
+.badge-tabs::-webkit-scrollbar {
+
+    display: none;
+
+}
+
+
+.badge-tabs button {
+
+    background: #151515;
+
+    border: 1px solid #292929;
+
+    color: #ffffff;
+
+    border-radius: 999px;
+
+    padding: 10px 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+}
+
+
+.badge-tabs button:hover {
+
+    transform: scale(1.05);
+
+}
+
+
+.badge-tabs button.active-tab {
+
+    background: #ff2d8d;
+
+    color: white;
+
+    border-color: #ff2d8d;
+
+    box-shadow:
+        0 0 18px rgba(255, 45, 141, .4);
+
+}
+
+
+.badge-gallery {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+
+}
+
+
+.badge-card {
+
+    text-align: center;
+
+    padding: 20px;
+
+    border-radius: 22px;
+
+    background: #111111;
+
+    border: 1px solid #292929;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, .35);
+
+    transition: .25s;
+
+}
+
+
+.badge-card:hover {
+
+    transform: translateY(-5px) scale(1.03);
+
+    border-color: #ff2d8d;
+
+}
+
+
+.badge-card.unlocked {
+
+    border: 2px solid #ff2d8d;
+
+    box-shadow:
+        0 0 20px rgba(255, 45, 141, .25);
+
+}
+
+
+.badge-card.locked {
+
+    opacity: .45;
+
+    filter: grayscale(1);
+
+}
+
+
+/* =========================================================
    CALENDAR
-===================== */
+========================================================= */
 
-.calendar-header{
+.calendar-header {
 
-    display:grid;
+    display: grid;
 
-    grid-template-columns:repeat(7,1fr);
+    grid-template-columns: repeat(7, 1fr);
 
-    text-align:center;
+    text-align: center;
 
-    font-weight:bold;
+    font-weight: bold;
 
-    margin-bottom:10px;
+    margin-bottom: 10px;
 
-}
-
-
-.calendar-grid{
-
-    display:grid;
-
-    grid-template-columns:repeat(7,1fr);
-
-    gap:8px;
+    color: #ff2d8d;
 
 }
 
 
-.calendar-day{
+.calendar-grid {
 
-    aspect-ratio:1;
+    display: grid;
 
-    display:flex;
+    grid-template-columns: repeat(7, 1fr);
 
-    justify-content:center;
-
-    align-items:center;
-
-    border-radius:15px;
-
-    background:#fff0f7;
-
-    font-weight:bold;
+    gap: 8px;
 
 }
 
 
-.calendar-day.empty{
+.calendar-day {
 
-    background:transparent;
+    aspect-ratio: 1;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: 15px;
+
+    background: #151515;
+
+    border: 1px solid #292929;
+
+    color: #ffffff;
+
+    font-weight: bold;
+
+}
+
+
+.calendar-day:hover {
+
+    border-color: #ff2d8d;
+
+}
+
+
+.calendar-day.empty {
+
+    background: transparent;
+
+    border: none;
+
+}
+
+
+/* =========================================================
+   VACATION MODE
+   Softer black / cream variation
+========================================================= */
+
+body.vacation-theme {
+
+    background: #0c0b09;
+
+    color: #f4eee5;
+
+}
+
+
+body.vacation-theme .card {
+
+    background: #171512;
+
+    color: #f4eee5;
+
+    border-color: #332f27;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, .45);
+
+}
+
+
+body.vacation-theme h1,
+body.vacation-theme h2,
+body.vacation-theme h3 {
+
+    color: #f4eee5;
+
+}
+
+
+body.vacation-theme button {
+
+    background: #211f1a;
+
+    color: #f4eee5;
+
+    border-color: #494236;
+
+}
+
+
+body.vacation-theme button:hover {
+
+    background: #d8c7a5;
+
+    color: #211f1a;
+
+    border-color: #d8c7a5;
+
+}
+
+
+body.vacation-theme input,
+body.vacation-theme select,
+body.vacation-theme textarea {
+
+    background: #171512;
+
+    color: #f4eee5;
+
+    border-color: #494236;
+
+}
+
+
+body.vacation-theme .workout-item {
+
+    background: #1c1a16;
+
+}
+
+
+body.vacation-theme .diary-entry {
+
+    background: #171512;
+
+    border-left-color: #d8c7a5;
+
+}
+
+
+body.vacation-theme .progress-fill {
+
+    background: #d8c7a5;
+
+    box-shadow: none;
+
+}
+
+
+body.vacation-theme input[type="checkbox"] {
+
+    accent-color: #d8c7a5;
+
+}
+
+
+body.vacation-theme .bottom-nav {
+
+    background: #0d0c0a;
+
+}
+
+
+/* =========================================================
+   PERIOD MODE
+========================================================= */
+
+body.period-theme {
+
+    background: #160000;
+
+    color: #ffffff;
+
+}
+
+
+body.period-theme .card {
+
+    background: #260303;
+
+    color: #ffffff;
+
+    border-color: #520909;
+
+}
+
+
+body.period-theme h1,
+body.period-theme h2,
+body.period-theme h3 {
+
+    color: #ffffff;
+
+}
+
+
+body.period-theme button {
+
+    background: #3a0505;
+
+    color: #ffffff;
+
+    border-color: #650909;
+
+}
+
+
+body.period-theme button:hover {
+
+    background: #800014;
+
+    border-color: #800014;
+
+}
+
+
+body.period-theme input,
+body.period-theme select,
+body.period-theme textarea {
+
+    background: #210404;
+
+    color: #ffffff;
+
+    border-color: #650909;
+
+}
+
+
+body.period-theme .workout-item {
+
+    background: #320505;
+
+    color: #ffffff;
+
+}
+
+
+body.period-theme .diary-entry {
+
+    background: #260303;
+
+    color: #ffffff;
+
+    border-left-color: #ffcccc;
+
+}
+
+
+body.period-theme .badge-card {
+
+    background: #260303;
+
+    color: #ffffff;
+
+    border-color: #520909;
+
+}
+
+
+body.period-theme .progress-fill {
+
+    background: #ffcccc;
+
+    box-shadow: none;
+
+}
+
+
+body.period-theme input[type="checkbox"] {
+
+    accent-color: #ffcccc;
+
+}
+
+
+body.period-theme .bottom-nav {
+
+    background: #180000;
+
+}
+
+
+body.period-theme .bottom-nav button {
+
+    background: #320505;
+
+    color: #ffffff;
+
+    border-color: #520909;
+
+}
+
+
+/* =========================================================
+   MODE LABELS
+========================================================= */
+
+.mode-label {
+
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border-radius: 999px;
+
+    background: #151515;
+
+    border: 1px solid #292929;
+
+    color: #aaaaaa;
+
+    font-size: 13px;
+
+    letter-spacing: .5px;
+
+}
+
+
+.mode-label.active {
+
+    background: #ff2d8d;
+
+    color: #ffffff;
+
+    border-color: #ff2d8d;
+
+}
+
+
+/* =========================================================
+   SMALL TEXT
+========================================================= */
+
+small {
+
+    color: #888888;
+
+}
+
+
+.muted {
+
+    color: #888888;
+
+}
+
+
+/* =========================================================
+   DIVIDERS
+========================================================= */
+
+hr {
+
+    border: none;
+
+    border-top: 1px solid #292929;
+
+    margin: 20px 0;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 500px) {
+
+    #app {
+
+        padding: 15px;
+
+    }
+
+
+    h1 {
+
+        font-size: 30px;
+
+    }
+
+
+    h2 {
+
+        font-size: 24px;
+
+    }
+
+
+    .badge-gallery {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .bottom-nav button {
+
+        font-size: 18px;
+
+        padding: 9px 12px;
+
+    }
+
+
+    .calendar-grid {
+
+        gap: 5px;
+
+    }
+
+
+    .calendar-day {
+
+        border-radius: 10px;
+
+    }
+
+}
+
+
+/* =========================================================
+   SCROLLBARS
+========================================================= */
+
+::-webkit-scrollbar {
+
+    width: 7px;
+
+    height: 7px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background: #000000;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background: #292929;
+
+    border-radius: 10px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: #ff2d8d;
+
+}
+
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
+::selection {
+
+    background: #ff2d8d;
+
+    color: #ffffff;
 
 }
